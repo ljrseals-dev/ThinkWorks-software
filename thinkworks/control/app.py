@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hmac
 import os
+import uuid
 from typing import Any, Awaitable, Literal
 
 import httpx
