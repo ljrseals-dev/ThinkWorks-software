@@ -5,6 +5,7 @@ This client is intentionally not imported by or called from the voice/TDM path.
 from __future__ import annotations
 
 import math
+import uuid
 from urllib.parse import urlsplit
 from typing import Any
 
