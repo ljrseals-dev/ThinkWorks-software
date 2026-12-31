@@ -67,8 +67,18 @@ class FilmtoolMediaJobs:
             body["idempotency_key"] = idempotency_key
         return await self._request("POST", "/v1/jobs", json=body)
 
+    @staticmethod
+    def _job_path(job_id: str) -> str:
+        try:
+            canonical = str(uuid.UUID(job_id))
+        except (ValueError, TypeError, AttributeError) as exc:
+            raise ValueError("job_id must be a canonical UUID") from exc
+        if canonical != job_id:
+            raise ValueError("job_id must be a canonical lowercase UUID")
+        return f"/v1/jobs/{canonical}"
+
     async def get(self, job_id: str) -> dict[str, Any]:
-        return await self._request("GET", f"/v1/jobs/{job_id}")
+        return await self._request("GET", self._job_path(job_id))
 
     async def cancel(self, job_id: str) -> dict[str, Any]:
-        return await self._request("POST", f"/v1/jobs/{job_id}/cancel")
+        return await self._request("POST", self._job_path(job_id) + "/cancel")
