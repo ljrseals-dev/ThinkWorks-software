@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import hmac
 import os
-from typing import Any, Literal
+from typing import Any, Awaitable, Literal
 
 import httpx
 from fastapi import Depends, FastAPI, Header, HTTPException, status
@@ -59,7 +59,7 @@ def _filmtool_client() -> FilmtoolMediaJobs:
                             detail="Filmtool media service configuration is invalid") from exc
 
 
-async def _forward(operation):
+async def _forward(operation: Awaitable[dict[str, Any]]) -> dict[str, Any]:
     try:
         return await operation
     except httpx.HTTPStatusError as exc:
