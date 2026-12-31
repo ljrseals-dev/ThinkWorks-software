@@ -107,7 +107,11 @@ async def get_media_job(
     job_id: str,
     _: None = Depends(_authorize_media_control),
 ) -> dict[str, Any]:
-    return await _forward(_filmtool_client().get(job_id))
+    try:
+        canonical_id = str(uuid.UUID(job_id))
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail="job_id must be a UUID") from exc
+    return await _forward(_filmtool_client().get(canonical_id))
 
 
 @app.post("/v1/media-jobs/{job_id}/cancel")
@@ -115,4 +119,8 @@ async def cancel_media_job(
     job_id: str,
     _: None = Depends(_authorize_media_control),
 ) -> dict[str, Any]:
-    return await _forward(_filmtool_client().cancel(job_id))
+    try:
+        canonical_id = str(uuid.UUID(job_id))
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail="job_id must be a UUID") from exc
+    return await _forward(_filmtool_client().cancel(canonical_id))
