@@ -37,7 +37,7 @@ async def test_get_and_cancel_use_job_routes():
     client = FilmtoolMediaJobs("http://localhost:8765", "y" * 32, transport=httpx.MockTransport(handler))
     await client.get("123e4567-e89b-12d3-a456-426614174000")
     await client.cancel("123e4567-e89b-12d3-a456-426614174000")
-    assert paths == [("GET", "/v1/jobs/job-1"), ("POST", "/v1/jobs/job-1/cancel")]
+    assert paths == [("GET", "/v1/jobs/123e4567-e89b-12d3-a456-426614174000"), ("POST", "/v1/jobs/123e4567-e89b-12d3-a456-426614174000/cancel")]
 
 
 def test_remote_plain_http_is_rejected():
